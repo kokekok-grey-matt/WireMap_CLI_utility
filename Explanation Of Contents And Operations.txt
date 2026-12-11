@@ -1,0 +1,29 @@
+EXPLANATION OF CONTENTS AND OPERATIONS
+
+CONTENTS OF THE PACKAGE
+
+1. code.py: This is the singular executable Python file. All menus, try-except error traps, if-elif branches, data cleaning, and plotting live inside this single file so no secondary modules are needed.
+2. test_run.txt: Configuration file for Direct Run test mode. It points to rssi.csv, uses floor-plan.jpeg for both Floor 1 and Floor 2, sets units to metres (m), sets bad signal threshold to -70 dBm, and defines the boundary polygon from (0,0) to (32,42).
+3. template_run.txt: Reusable Direct Run template where users can swap in their own CSV paths, image paths, polygon vertices, and AP locations.
+4. outputs folder: Automatically created during execution. Inside it, results are organized hierarchically as B1_primary, then F1_secondary and F2_secondary, then R1_tertiary. Per-run logs and error logs are saved directly inside the outputs root folder.
+
+HOW OPERATIONS WORK STEP BY STEP
+
+1. Startup and Global Exit Handling: When code.py starts, it displays the WireMap-utility header and scope. At any prompt, typing exit or EXIT immediately halts the program, deletes any output folders or logs created during that incomplete session, and prints EXIT committed. WIREMAP.
+2. Mode Selection (Direct vs Incremental):
+- In Direct Run (d), the program asks whether to use test mode. If yes, it loads test_run.txt automatically. If no, it asks for a custom run.txt path and re-prompts if file not found occurs. After parsing, it runs all analysis functions automatically.
+- In Incremental Run (i), the program asks step by step for number of buildings, floors, and rooms, then prompts for the RSSI sheet, optional floorplan image, optional AP coordinates, distance unit (ft or m), and boundary vertices.
+3. Input Validation and Data Cleaning:
+- The loader checks for required columns x, y, and rssi (or signal). If missing, it tells the user to supply -x, -y, -z, -rssi tags.
+- Rows with NaN or non-numeric values are dropped and logged by row and column.
+- Because all RSSI readings in dBm must be negative, any reading with signal >= 0 dBm is rejected as invalid.
+- Using the Shoelace formula, the polygon area is computed from user vertices. Any coordinate falling outside the polygon via ray-casting point-in-polygon is rejected.
+4. Grid Division and Statistical Analysis:
+- Each floor map is divided into an 8 by 7 grid (56 rectangular zones total).
+- For the whole map and for each zone, the program calculates mean, median, best (maximum), least (minimum) RSSI, percentage under threshold (< -70 dBm), and percentage just above threshold (-70 to -55 dBm, within 15 dB over threshold).
+- Zones with fewer than 10 readings or less than 50 percent readings at or above threshold are flagged as inadequate or no-data zones.
+5. Graphical Outputs Generated:
+- Spatial RSSI Heatmap: Mean RSSI color grid and scatter points overlaid on the floorplan image with X and Y axes scaled in metres (or feet) and AP markers labeled A, B, C, D.
+- Grid Coverage Zones Plot: Color-coded 56-zone overlay showing zone IDs and coverage percentages over the floorplan.
+- RSSI Histogram: Frequency distribution of readings across dBm values with vertical dashed lines at -70 dBm and -55 dBm.
+- AP RSSI vs Distance Scatter Plot: Four-panel scatter plot showing signal attenuation over Euclidean distance from APs A, B, C, and D with linear regression slope lines.

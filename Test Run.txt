@@ -1,0 +1,23 @@
+# WireMap-utility Direct Run Configuration (test_run.txt)
+# Building 1, 2 Floors, 1 Room per Floor (whole floor area), Units in Metres
+BUILDINGS: 1
+FLOORS: 2
+ROOMS: 1
+UNITS: m
+THRESHOLD: -70
+
+# RSSI Dataset Paths per Building/Floor/Room
+RSSI_B1_F1_R1: rssi.csv
+RSSI_B1_F2_R1: rssi.csv
+
+# Floorplan Image Paths (same floorplan for both floors)
+IMG_B1_F1_R1: floor-plan.jpeg
+IMG_B1_F2_R1: floor-plan.jpeg
+
+# Floor Boundary Polygon Vertices in Metres (expanded to max X=32, Y=42 from rssi.csv)
+POLY_B1_F1_R1: (0,0); (32,0); (32,42); (0,42)
+POLY_B1_F2_R1: (0,0); (32,0); (32,42); (0,42)
+
+# Access Point Coordinates (referred as A, B, C, D per CSV)
+AP_B1_F1_R1: A=(23,17,1); B=(23,41,1); C=(1,15,1); D=(1,41,1)
+AP_B1_F2_R1: A=(23,17,2); B=(23,41,2); C=(1,15,2); D=(1,41,2)

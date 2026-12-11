@@ -1,0 +1,42 @@
+WIREMAP UTILITY LIBRARY REQUIREMENTS AND INSTALL SCRIPTS
+
+PYTHON VERSION REQUIREMENT
+- Python 3.9 or higher (standard library modules used: csv, json, math, os, shutil, sys, traceback, datetime).
+- Tkinter (included with standard Python on Windows; on Ubuntu Linux needed for Python IDLE).
+
+THIRD-PARTY LIBRARIES REQUIRED
+- numpy >= 1.24.0
+- pandas >= 2.0.0
+- matplotlib >= 3.7.0
+- pillow >= 9.5.0
+
+------------------------------------------------------------------------
+WINDOWS INSTALL SCRIPT (Command Prompt / PowerShell)
+------------------------------------------------------------------------
+Save as install_windows.bat or paste into Command Prompt:
+
+@echo off
+python --version
+python -m pip install --upgrade pip
+python -m pip install numpy pandas matplotlib pillow
+echo Installation complete. Run with: python code.py
+pause
+
+------------------------------------------------------------------------
+LINUX UBUNTU INSTALL SCRIPT (Bash Terminal)
+------------------------------------------------------------------------
+Save as install_ubuntu.sh or paste into Ubuntu Terminal:
+
+#!/bin/bash
+sudo apt-get update
+sudo apt-get install -y python3 python3-pip python3-tk idle3
+python3 -m pip install --upgrade pip
+python3 -m pip install numpy pandas matplotlib pillow
+echo "Installation complete. Run with: python3 code.py or launch idle3 code.py"
+
+------------------------------------------------------------------------
+PYTHON IDLE INVOCATION NOTES
+------------------------------------------------------------------------
+- On Windows, IDLE is installed automatically with the official python.org installer. After running the pip install command above in Command Prompt, open IDLE, load code.py via File -> Open, and press F5.
+- On Linux Ubuntu, install idle3 and python3-tk (included in the Ubuntu script above), then run: idle3 code.py
+- Note: code.py forces matplotlib Agg backend for file saving so plotting works cleanly both in headless terminals and inside IDLE without GUI thread conflicts.

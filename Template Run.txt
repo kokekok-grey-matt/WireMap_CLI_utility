@@ -1,0 +1,30 @@
+# WireMap-utility Direct Run Template (template_run.txt)
+# Copy this file to run.txt or test_run.txt and fill in your paths and coordinates.
+# Lines starting with # are comments and ignored by the parser.
+
+# Primary, Secondary, and Tertiary zone counts (set ROOMS: 0 if no room subdivisions)
+BUILDINGS: 1
+FLOORS: 1
+ROOMS: 1
+
+# Distance unit: m (metres) or ft (feet)
+UNITS: m
+
+# Bad signal RSSI threshold in dBm (negative value, default -70)
+THRESHOLD: -70
+
+# Labeled paths of RSSI-COORD sheets (CSV, JSON, or delimited text) per area
+# Format: RSSI_B&lt;building&gt;_F&lt;floor&gt;_R&lt;room&gt;: <path_to_file>
+# (Omit _R&lt;room&gt; if ROOMS is 0, e.g., RSSI_B1_F1: data.csv)
+RSSI_B1_F1_R1: path/to/your_rssi_file.csv
+
+# Optional floorplan image paths (PNG or JPEG). Leave value blank to skip.
+IMG_B1_F1_R1: path/to/floorplan.jpeg
+
+# Required boundary polygon vertices (X,Y) in order around the floor/room perimeter
+# Separate vertices with semicolons (minimum 3 vertices)
+POLY_B1_F1_R1: (0,0); (20,0); (20,30); (0,30)
+
+# Optional Access Point coordinates per area. Leave value blank if no APs.
+# Format: AP_B&lt;building&gt;_F&lt;floor&gt;_R&lt;room&gt;: A=(x,y,z); B=(x,y,z)
+AP_B1_F1_R1: A=(2,5,1); B=(18,25,1)

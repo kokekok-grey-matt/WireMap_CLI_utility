@@ -1,0 +1,32 @@
+NECESSARY INSTRUCTIONS
+
+BEFORE YOU RUN
+
+1. Ensure Python 3.9 or newer is installed. Check REQUIREMENTS.txt for exact packages and terminal install commands for Windows and Linux Ubuntu.
+2. Keep code.py, test_run.txt, rssi.csv, and floor-plan.jpeg inside the same directory when running test mode.
+3. Make sure your RSSI CSV file has negative dBm values; zero or positive values will be automatically rejected during cleaning.
+
+RUNNING FROM TERMINAL OR PYTHON IDLE
+
+1. Terminal (Windows Command Prompt or PowerShell): Navigate to the folder containing code.py and run python code.py.
+2. Terminal (Linux Ubuntu): Navigate to the folder containing code.py and run python3 code.py.
+3. Python IDLE: Open IDLE, click File then Open, select code.py, and press F5 (or Run then Run Module). All prompts will appear inside the IDLE Shell window.
+
+DIRECT RUN MODE INSTRUCTIONS
+
+1. At Start?[y/n]: enter y.
+2. At Direct Run OR Incremental Run? [d/i]: enter d.
+3. At test mode yes or no? enter y to run test_run.txt automatically, or enter n and type the path to your custom run.txt file (formatted like template_run.txt).
+4. Wait for data cleaning and automated plot generation to finish. Results print in the CLI and save under the outputs folder.
+5. At start new session? N to exit [y/n]: enter n to quit, or y to start another session.
+
+INCREMENTAL RUN MODE INSTRUCTIONS
+
+1. At Start?[y/n]: enter y, then enter i for Incremental Run.
+2. Enter the number of buildings, floors, and rooms (leave rooms blank if each floor is one single area).
+3. For each area, enter the path to your RSSI file (CSV, JSON, or delimited text).
+4. When asked if you have a map image, enter y and give the PNG or JPEG file path, or leave blank to skip.
+5. When asked about Access Points, enter y, specify how many, and enter each AP label (such as A, B, C, D) and its (x,y) coordinates in parentheses.
+6. Enter distance unit (m for metres or ft for feet), vertex count, and each boundary vertex (x,y) in order.
+7. Choose manual (to run individual menu options 1 through 6 one at a time) or automated (to generate all outputs at once).
+8. Type exit at any prompt if you want to cancel and delete all temporary outputs from that session.

@@ -1,0 +1,19 @@
+CAPABILITIES AND LIMITATIONS OF WIREMAP UTILITY
+
+CAPABILITIES
+
+1. Multi-Format Data Ingestion: Reads RSSI coordinate datasets from CSV, JSON, and tab/delimited text files, automatically normalizing common column names like signal/rssi, x, y, z, and ap.
+2. Automated Data Cleaning & Boundary Filtering: Removes NaN/corrupted rows, rejects non-negative RSSI readings (>= 0 dBm), computes polygon area via the Shoelace formula, and filters out coordinates outside the user-defined floor polygon using ray-casting point-in-polygon logic.
+3. Spatial Heatmap & Floorplan Alignment: Plots aggregated mean RSSI heatmaps and scatter points directly over a user-supplied PNG/JPEG floorplan image, scaled to physical units (metres or feet) along both X and Y axes.
+4. Grid-Based Coverage Diagnostics: Divides the floor area into an 8 by 7 grid (56 zones), computes zonewise coverage percentages against the -70 dBm bad-signal threshold, and highlights unmeasured or low-coverage zones.
+5. Statistical & AP Attenuation Analysis: Reports mean, median, best, least RSSI, % under threshold, and % within 15 dB above threshold in CLI; generates RSSI histograms and per-AP RSSI vs. distance scatter plots with linear attenuation slopes.
+6. Dual Execution & Logging: Supports both interactive Incremental Run (manual or automated menu) and batch Direct Run via run.txt/test_run.txt, saving per-run execution logs and error logs inside the outputs folder.
+
+LIMITATIONS
+
+1. Strictly 2D Per-Floor Analysis: Although z-coordinates are used to separate floors (e.g., Floor 1 and Floor 2), the spatial heatmap, polygon boundary, and Euclidean AP distance calculations operate in 2D per floor. Cross-floor 3D propagation through ceilings/slabs is not modeled.
+2. Unsampled Grid Cells Are Not Interpolated: Spatial heatmaps and grid coverage zones only reflect coordinates where survey measurements were actually recorded. In rssi.csv, 29 of 56 grid zones (51.8%) had zero measurements and are marked as NO DATA rather than predicted via kriging or RF ray-tracing.
+3. Linear Attenuation Approximation: The AP RSSI vs. distance scatter plots fit a simple linear slope (dBm/m) rather than a logarithmic path-loss model (log10(d)) or wall-attenuation factor model, so wall obstructions from the floorplan image are visual references only and are not parsed into RF obstacle losses.
+4. Rectangular Image Stretching Assumption: Background floorplan images are mapped onto the bounding box [x_min, x_max, y_min, y_max] using extent scaling. If the floorplan image margins do not align exactly with the coordinate origin (0,0) to (32,42), slight visual offset can appear between walls and plotted points.
+5. Fixed Threshold & Grid Granularity Defaults: By default the grid is 8x7 (56 zones) and bad-signal threshold is -70 dBm (editable in run.txt/test_run.txt or source constants, not dynamically auto-tuned).
+6. CLI/IDLE Synchronous Execution: Designed for terminal or Python IDLE interaction; large datasets (>100,000 rows) take several seconds to plot and clean synchronously without a GUI progress bar.
